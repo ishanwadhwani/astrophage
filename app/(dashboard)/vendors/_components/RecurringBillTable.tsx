@@ -234,7 +234,7 @@ export default function RecurringBillTable({
 
                 {/* Actions */}
                 <td className="px-4 py-3 text-right">
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-end">
+                  <div className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-end">
                     <button
                       onClick={() => onDelete(rb.id)}
                       className="p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-md transition-colors"

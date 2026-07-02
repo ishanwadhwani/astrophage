@@ -254,7 +254,7 @@ export default function BillTable({
 
                 {/* Actions */}
                 <td className="px-4 py-3">
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-end gap-1">
+                  <div className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-end gap-1">
                     {bill.status !== "PAID" && bill.status !== "CANCELLED" && (
                       <PermissionGate permission="bill:payment">
                         <button
