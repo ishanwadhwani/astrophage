@@ -139,7 +139,7 @@ export default function VendorTable({ vendors, onDelete }: Props) {
 
               {/* Actions */}
               <td className="px-4 py-3 text-right">
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-end">
+                <div className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-end">
                   <PermissionGate permission="vendor:delete">
                     <button
                       onClick={() => onDelete(vendor.id)}

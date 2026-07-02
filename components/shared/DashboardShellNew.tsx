@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, PanelLeft, PanelLeftClose, Cable } from "lucide-react";
+import { Menu, Cable } from "lucide-react";
 
 import { getUser, setActiveBusiness } from "@/lib/auth";
 import SidebarNew from "./SidebarNew";
@@ -48,13 +48,13 @@ export default function DashboardShell({
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">
-      {/* Desktop sidebar — collapsible via width transition, no backdrop */}
+      {/* Desktop sidebar — collapses to icon rail (w-14), never fully hidden */}
       <div
         className={`hidden shrink-0 lg:flex overflow-hidden transition-[width] duration-300 ease-in-out ${
-          lgSidebarOpen ? "w-56" : "w-0"
+          lgSidebarOpen ? "w-56" : "w-14"
         }`}
       >
-        <SidebarNew />
+        <SidebarNew onCollapse={toggleLgSidebar} isCollapsed={!lgSidebarOpen} />
       </div>
 
       {/* Mobile: backdrop */}
@@ -106,20 +106,9 @@ export default function DashboardShell({
           </div>
         </header>
 
-        {/* Desktop top bar — collapse/expand toggle, no mobile equivalent */}
-        <div className="hidden lg:flex h-14 shrink-0 items-center border-b border-border bg-card px-4">
-          <button
-            onClick={toggleLgSidebar}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-all"
-            aria-label={lgSidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
-          >
-            {lgSidebarOpen ? (
-              <PanelLeftClose className="w-[18px] h-[18px]" />
-            ) : (
-              <PanelLeft className="w-[18px] h-[18px]" />
-            )}
-          </button>
-        </div>
+        {/* Desktop top bar — h-16 matches sidebar header, border creates one continuous horizontal line.
+            Sidebar toggle now lives inside the sidebar rail; this bar just maintains alignment. */}
+        <div className="hidden lg:flex h-16 shrink-0 border-b border-border bg-card" />
 
         <main className="flex-1 overflow-y-auto px-4 py-6 lg:px-8 lg:py-8">
           {children}
