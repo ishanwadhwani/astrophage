@@ -16,7 +16,7 @@ import {
   toUpperNoSpace, formatPhone,
 } from "@/lib/validators";
 
-// ── Shared primitives ─────────────────────────────────────────────────────────
+// Shared primitives
 
 const inp    = "w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground outline-none transition-all duration-150 placeholder:text-muted-foreground/50 focus:border-primary focus:ring-2 focus:ring-primary/10";
 const inpErr = "w-full px-3.5 py-2.5 bg-destructive/5 border border-destructive rounded-xl text-sm text-foreground outline-none transition-all duration-150 focus:ring-2 focus:ring-destructive/15";
@@ -86,8 +86,7 @@ const AccessDenied = () => (
   </div>
 );
 
-// ── Section ───────────────────────────────────────────────────────────────────
-
+//Section
 export default function BusinessSection() {
   const { businessId } = useBusiness();
   const { success, error } = useToast();

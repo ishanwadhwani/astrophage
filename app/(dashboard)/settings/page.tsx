@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Building2, Landmark, FilePen, Users } from "lucide-react";
+import { Building2, Landmark, FilePen, Users, ShieldCheck } from "lucide-react";
 import dynamic from "next/dynamic";
 import { LoadingState } from "@/components/ui/LoadingState";
 
-type Tab = "business" | "bank" | "invoice" | "team";
+type Tab = "business" | "bank" | "invoice" | "team" | "security";
 
 const TABS = [
   {
@@ -40,6 +40,14 @@ const TABS = [
     color: "text-primary",
     bg: "bg-primary/10",
   },
+  {
+    id: "security" as Tab,
+    label: "Security",
+    desc: "Password & account",
+    icon: ShieldCheck,
+    color: "text-chart-5",
+    bg: "bg-chart-5/10",
+  },
 ];
 
 const BusinessSection = dynamic(() => import("./_sections/BusinessSection"), {
@@ -52,6 +60,9 @@ const InvoiceSection = dynamic(() => import("./_sections/InvoiceSection"), {
   loading: () => <LoadingState page="settings" />,
 });
 const TeamSection = dynamic(() => import("./_sections/TeamSection"), {
+  loading: () => <LoadingState page="settings" />,
+});
+const SecuritySection = dynamic(() => import("./_sections/SecuritySection"), {
   loading: () => <LoadingState page="settings" />,
 });
 
@@ -165,6 +176,7 @@ export default function SettingsPage() {
           {tab === "bank"     && <BankSection />}
           {tab === "invoice"  && <InvoiceSection />}
           {tab === "team"     && <TeamSection />}
+          {tab === "security" && <SecuritySection />}
         </div>
       </div>
 
