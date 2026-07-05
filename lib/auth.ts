@@ -72,6 +72,13 @@ export const switchBusiness = (business: BusinessSummary): void => {
   window.location.href = "/dashboard";
 };
 
+export const changePassword = async (payload: {
+  currentPassword: string;
+  newPassword: string;
+}): Promise<void> => {
+  await axiosInstance.put("/api/auth/change-password", payload);
+};
+
 // export const logout = (): void => {
 //   localStorage.removeItem("token");
 //   localStorage.removeItem("user");
