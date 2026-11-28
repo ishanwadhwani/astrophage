@@ -1,0 +1,9 @@
+# Files used inside Linux containers must keep LF line endings even when
+# checked out on Windows. A CRLF in a shell script makes the container fail
+# with a confusing "not found" error.
+*.sh            text eol=lf
+Dockerfile      text eol=lf
+.dockerignore   text eol=lf
+Caddyfile       text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
