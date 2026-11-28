@@ -114,6 +114,7 @@ export default function CreateInvoicePage() {
   const { businessId } = useBusiness();
   const [clients, setClients] = useState<Client[]>([]);
   const [businessStateWarning, setBusinessStateWarning] = useState(false);
+  const [businessState, setBusinessState] = useState<string | null>(null);
   const [serverError, setServerError] = useState("");
   const [mounted, setMounted] = useState(false);
 
@@ -171,6 +172,7 @@ export default function CreateInvoicePage() {
         ]);
         setClients(clientList);
         setValue("number", number);
+        setBusinessState(business.state ?? null);
         if (!business.state) setBusinessStateWarning(true);
         if (business.state) {
           setValue("placeOfSupply", business.state);
@@ -190,6 +192,21 @@ export default function CreateInvoicePage() {
     };
     void fetchNumber();
   }, [businessId, setValue]);
+
+  // Mirrors the backend rule: supplier state vs place of supply decides the tax type.
+  const normalizeState = (s: string | null | undefined) =>
+    (s ?? "")
+      .replace(/\(\s*\d+\s*\)/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  const taxTypeLabel = !watchedPlaceOfSupply
+    ? "Select place of supply first"
+    : !businessState
+      ? "IGST (business state not set)"
+      : normalizeState(businessState) === normalizeState(watchedPlaceOfSupply)
+        ? "CGST + SGST (intra-state)"
+        : "IGST (inter-state)";
 
   const computedItems = watchedLineItems.map((item) => {
     const amount = (item.quantity || 0) * (item.rate || 0);
@@ -428,9 +445,7 @@ export default function CreateInvoicePage() {
             <div className="mt-4 flex items-center gap-2 p-3 bg-muted/60 border border-border/50 rounded-xl text-xs">
               <span className="text-muted-foreground">Tax type:</span>
               <span className="font-semibold text-foreground">
-                {watchedPlaceOfSupply
-                  ? "Determined by business vs client state"
-                  : "Select place of supply first"}
+                {taxTypeLabel}
               </span>
             </div>
 
