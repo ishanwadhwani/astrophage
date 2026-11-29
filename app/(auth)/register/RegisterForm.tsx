@@ -7,6 +7,7 @@ import Link from "next/link";
 import { registerUser, saveAuth, getUser } from "@/lib/auth";
 import { axiosInstance } from "@/lib/axiosInstance";
 import AuthSplit from "../_components/AuthSplit";
+import { getApiErrorMessage } from "@/lib/apiError";
 
 interface InvitePreview {
   businessName: string;
@@ -53,6 +54,10 @@ export default function RegisterForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    if (form.password.length < 8) {
+      setError("Password must be at least 8 characters");
+      return;
+    }
     setLoading(true);
 
     try {
@@ -103,9 +108,7 @@ export default function RegisterForm() {
 
       router.push("/onboarding");
     } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : "Registration failed";
-      setError(errorMessage);
+      setError(getApiErrorMessage(err, "Registration failed. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -175,7 +178,8 @@ export default function RegisterForm() {
             value={form.password}
             onChange={handleChange}
             required
-            placeholder="••••••••"
+            minLength={8}
+            placeholder="At least 8 characters"
             className={inp}
           />
         </div>

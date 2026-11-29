@@ -176,7 +176,7 @@ export default function VendorsPage() {
   const handleDeleteVendor = async (id: string) => {
     const ok = await confirm({
       title: "Delete Vendor?",
-      message: "This vendor will be permanently deleted. Associated bills will remain but the vendor link will be removed.",
+      message: "This vendor will be permanently deleted. A vendor that still has bills cannot be deleted.",
       confirmText: "Delete",
       cancelText: "Keep",
       danger: true,
@@ -185,7 +185,9 @@ export default function VendorsPage() {
     try {
       await deleteVendor(id);
       setVendors((prev) => prev.filter((v) => v.id !== id));
-    } catch {}
+    } catch (err) {
+      error(getApiErrorMessage(err, "Failed to delete the vendor"));
+    }
   };
 
   const handleDeleteBill = async (id: string) => {

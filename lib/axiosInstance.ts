@@ -69,7 +69,12 @@ axiosInstance.interceptors.response.use(
     return response;
   },
   (error) => {
-    if (error.response?.status === 401) {
+    // A 401 from login or register means wrong details, not an expired
+    // session: let the form show the message instead of reloading the page.
+    const url: string = error.config?.url ?? "";
+    const isAuthForm =
+      url.includes("/api/auth/login") || url.includes("/api/auth/register");
+    if (error.response?.status === 401 && !isAuthForm) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
       clearAuthCookie();

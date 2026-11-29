@@ -6,6 +6,7 @@ import { ShieldCheck, Eye, EyeOff, Check, Loader2, Mail } from "lucide-react";
 
 import { changePassword, getUser } from "@/lib/auth";
 import { useToast } from "@/components/ui/Toast";
+import { getApiErrorMessage } from "@/lib/apiError";
 
 type PasswordForm = {
   currentPassword: string;
@@ -13,9 +14,12 @@ type PasswordForm = {
   confirmPassword: string;
 };
 
-const inp    = "w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground outline-none transition-all duration-150 placeholder:text-muted-foreground/50 focus:border-primary focus:ring-2 focus:ring-primary/10";
-const inpErr = "w-full px-3.5 py-2.5 bg-destructive/5 border border-destructive rounded-xl text-sm text-foreground outline-none transition-all duration-150 focus:ring-2 focus:ring-destructive/15";
-const lbl    = "block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5";
+const inp =
+  "w-full px-3.5 py-2.5 bg-background border border-input rounded-xl text-sm text-foreground outline-none transition-all duration-150 placeholder:text-muted-foreground/50 focus:border-primary focus:ring-2 focus:ring-primary/10";
+const inpErr =
+  "w-full px-3.5 py-2.5 bg-destructive/5 border border-destructive rounded-xl text-sm text-foreground outline-none transition-all duration-150 focus:ring-2 focus:ring-destructive/15";
+const lbl =
+  "block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5";
 
 function PasswordField({
   label,
@@ -54,9 +58,9 @@ function PasswordField({
 
 export default function SecuritySection() {
   const { success, error } = useToast();
-  const [email, setEmail]             = useState<string | null>(null);
+  const [email, setEmail] = useState<string | null>(null);
   const [showCurrent, setShowCurrent] = useState(false);
-  const [showNew, setShowNew]         = useState(false);
+  const [showNew, setShowNew] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
   useEffect(() => {
@@ -84,14 +88,16 @@ export default function SecuritySection() {
     } catch (err) {
       error(
         "Failed to change password",
-        err instanceof Error ? err.message : "Please check your current password and try again.",
+        getApiErrorMessage(
+          err,
+          "Please check your current password and try again.",
+        ),
       );
     }
   };
 
   return (
     <div className="bg-card border border-border rounded-2xl overflow-hidden">
-
       {/* Card header */}
       <div className="px-6 py-5 border-b border-border flex items-center gap-3">
         <div className="w-9 h-9 rounded-xl bg-chart-5/10 flex items-center justify-center shrink-0">
@@ -99,7 +105,9 @@ export default function SecuritySection() {
         </div>
         <div>
           <h2 className="text-sm font-bold text-foreground">Security</h2>
-          <p className="text-xs text-muted-foreground mt-0.5">Update your account password</p>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Update your account password
+          </p>
         </div>
       </div>
 
@@ -115,19 +123,17 @@ export default function SecuritySection() {
           <label className={lbl}>Email Address</label>
           <div className="flex items-center gap-2.5 px-3.5 py-2.5 bg-muted/50 border border-border rounded-xl">
             <Mail className="w-4 h-4 text-muted-foreground shrink-0" />
-            <span className="text-sm text-foreground">
-              {email ?? "—"}
-            </span>
+            <span className="text-sm text-foreground">{email ?? "—"}</span>
           </div>
           <p className="text-xs text-muted-foreground mt-1.5">
-            Email cannot be changed here. Contact support if you need to update it.
+            Email cannot be changed here. Contact support if you need to update
+            it.
           </p>
         </div>
       </div>
 
       {/* Form */}
       <form onSubmit={handleSubmit(onSubmit)} className="px-6 py-6 space-y-5">
-
         <div className="flex items-center gap-3 mb-2">
           <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60 shrink-0">
             Change Password
@@ -143,7 +149,9 @@ export default function SecuritySection() {
               onToggle={() => setShowCurrent((v) => !v)}
               placeholder="Enter your current password"
               error={errors.currentPassword?.message}
-              {...register("currentPassword", { required: "Current password is required" })}
+              {...register("currentPassword", {
+                required: "Current password is required",
+              })}
             />
           </div>
 
@@ -155,7 +163,10 @@ export default function SecuritySection() {
             error={errors.newPassword?.message}
             {...register("newPassword", {
               required: "New password is required",
-              minLength: { value: 8, message: "Password must be at least 8 characters" },
+              minLength: {
+                value: 8,
+                message: "Password must be at least 8 characters",
+              },
             })}
           />
 
@@ -178,9 +189,17 @@ export default function SecuritySection() {
             disabled={isSubmitting}
             className="flex items-center gap-2 px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl hover:bg-primary/90 disabled:opacity-50 transition-all active:scale-[0.98] shadow-sm shadow-primary/20"
           >
-            {isSubmitting
-              ? <><Loader2 className="w-3.5 h-3.5 animate-spin" />Updating…</>
-              : <><Check className="w-3.5 h-3.5" />Update Password</>}
+            {isSubmitting ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                Updating…
+              </>
+            ) : (
+              <>
+                <Check className="w-3.5 h-3.5" />
+                Update Password
+              </>
+            )}
           </button>
         </div>
       </form>
