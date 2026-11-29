@@ -3,6 +3,7 @@
 import { useForm } from "react-hook-form";
 import { emailInvoice } from "@/lib/invoices";
 import Modal from "@/components/shared/Modal";
+import { getApiErrorMessage } from "@/lib/apiError";
 
 interface Props {
   isOpen: boolean;
@@ -39,9 +40,9 @@ export default function SendInvoiceModal({
       await emailInvoice(invoiceId, values.recipientEmail);
       reset();
       onClose();
-    } catch {
+    } catch (err) {
       setError("recipientEmail", {
-        message: "Failed to send. Check the email address and try again.",
+        message: getApiErrorMessage(err, "Failed to send. Check the email address and try again."),
       });
     }
   };

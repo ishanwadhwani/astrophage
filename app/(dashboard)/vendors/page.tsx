@@ -15,6 +15,7 @@ import {
 } from "@/lib/vendors";
 import { extractBillFromFile, ExtractedBill } from "@/lib/extraction";
 import { getUser } from "@/lib/auth";
+import { getApiErrorMessage } from "@/lib/apiError";
 import VendorStats from "./_components/VendorStats";
 import VendorTable from "./_components/VendorTable";
 import BillTable from "./_components/BillTable";
@@ -211,8 +212,8 @@ export default function VendorsPage() {
       setPrefill(extracted);
       setBillModalOpen(true);
       success("Bill read — please review the details before saving");
-    } catch {
-      error("Couldn't read that bill. Try a clearer photo, or enter it manually.");
+    } catch (err) {
+      error(getApiErrorMessage(err, "Couldn't read that bill. Try a clearer photo, or enter it manually."));
     } finally {
       setExtracting(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
