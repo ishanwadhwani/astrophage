@@ -129,6 +129,7 @@ export interface RecurringInvoiceLineItem {
   quantity: number;
   rate: number;
   gstRate: number;
+  unit?: string;
 }
 
 export interface RecurringInvoice {
@@ -155,6 +156,7 @@ export interface CreateRecurringInvoicePayload {
     quantity: number;
     rate: number;
     gstRate: number;
+    unit?: string;
   }[];
   frequency: BillFrequency;
   nextDueDate: string;
@@ -176,6 +178,7 @@ export interface RecurringForm {
     quantity: number;
     rate: number;
     gstRate: number;
+    unit: string;
   }[];
 }
 

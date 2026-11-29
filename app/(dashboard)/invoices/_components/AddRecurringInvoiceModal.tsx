@@ -13,6 +13,7 @@ import { Client } from "@/types/client";
 import { createRecurringInvoice } from "@/lib/invoices";
 import Modal from "@/components/shared/Modal";
 import { STATES, GST_RATES } from "@/constants/invoice-options";
+import { UQC_OPTIONS } from "@/lib/gst";
 
 const FREQUENCIES: { value: BillFrequency; label: string }[] = [
   { value: "WEEKLY", label: "Every week" },
@@ -27,6 +28,7 @@ const DEFAULT_LINE_ITEM = {
   quantity: 1,
   rate: 0,
   gstRate: 18,
+  unit: "NOS",
 };
 
 const inputBase =
@@ -106,6 +108,7 @@ export default function AddRecurringInvoiceModal({
           quantity: item.quantity,
           rate: item.rate,
           gstRate: item.gstRate,
+          unit: item.unit || "NOS",
         })),
         frequency: values.frequency,
         nextDueDate: values.nextDueDate,
@@ -277,8 +280,8 @@ export default function AddRecurringInvoiceModal({
                   }
                 />
 
-                {/* HSN + Qty */}
-                <div className="grid grid-cols-2 gap-2">
+                {/* HSN + Qty + Unit */}
+                <div className="grid grid-cols-3 gap-2">
                   <input
                     type="text"
                     placeholder="HSN/SAC"
@@ -295,6 +298,17 @@ export default function AddRecurringInvoiceModal({
                     })}
                     className={inputNormal}
                   />
+                  <select
+                    aria-label="Unit"
+                    {...register(`lineItems.${index}.unit`)}
+                    className={inputNormal}
+                  >
+                    {UQC_OPTIONS.map((u) => (
+                      <option key={u} value={u}>
+                        {u}
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 {/* Rate + GST */}

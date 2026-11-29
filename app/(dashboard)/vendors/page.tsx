@@ -205,10 +205,10 @@ export default function VendorsPage() {
 
   const handleFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file || !businessId) return;
     setExtracting(true);
     try {
-      const extracted = await extractBillFromFile(file);
+      const extracted = await extractBillFromFile(file, businessId);
       setPrefill(extracted);
       setBillModalOpen(true);
       success("Bill read — please review the details before saving");
