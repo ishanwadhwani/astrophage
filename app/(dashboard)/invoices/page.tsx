@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FilePlus, RefreshCw, Info, Trash2 } from "lucide-react";
+import { FilePlus, RefreshCw, Info, Trash2, Upload } from "lucide-react";
 
 import {
   Invoice,
@@ -302,6 +302,18 @@ export default function InvoicesPage() {
             <Trash2 className="w-3.5 h-3.5" />
             Bin
           </Link>
+
+          {pageTab === "invoices" && (
+            <PermissionGate permission="invoice:create">
+              <Link
+                href="/invoices/import"
+                className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-muted-foreground border border-border rounded-lg hover:bg-muted hover:text-foreground transition-all duration-150"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                Import
+              </Link>
+            </PermissionGate>
+          )}
 
           {pageTab === "invoices" ? (
             <PermissionGate permission="report:export">
