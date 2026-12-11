@@ -7,6 +7,7 @@ import Link from "next/link";
 import { axiosInstance } from "@/lib/axiosInstance";
 import { loginUser, saveAuth, getUser } from "@/lib/auth";
 import AuthSplit from "../_components/AuthSplit";
+import { getApiErrorMessage } from "@/lib/apiError";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -75,8 +76,7 @@ export default function LoginForm() {
 
       router.push("/dashboard");
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : "Login failed";
-      setError(errorMessage);
+      setError(getApiErrorMessage(err, "Login failed. Please try again."));
     } finally {
       setLoading(false);
     }

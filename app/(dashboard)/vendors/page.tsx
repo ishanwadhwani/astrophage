@@ -15,6 +15,7 @@ import {
 } from "@/lib/vendors";
 import { extractBillFromFile, ExtractedBill } from "@/lib/extraction";
 import { getUser } from "@/lib/auth";
+import { getApiErrorMessage } from "@/lib/apiError";
 import VendorStats from "./_components/VendorStats";
 import VendorTable from "./_components/VendorTable";
 import BillTable from "./_components/BillTable";
@@ -175,7 +176,7 @@ export default function VendorsPage() {
   const handleDeleteVendor = async (id: string) => {
     const ok = await confirm({
       title: "Delete Vendor?",
-      message: "This vendor will be permanently deleted. Associated bills will remain but the vendor link will be removed.",
+      message: "This vendor will be permanently deleted. A vendor that still has bills cannot be deleted.",
       confirmText: "Delete",
       cancelText: "Keep",
       danger: true,
@@ -184,7 +185,9 @@ export default function VendorsPage() {
     try {
       await deleteVendor(id);
       setVendors((prev) => prev.filter((v) => v.id !== id));
-    } catch {}
+    } catch (err) {
+      error(getApiErrorMessage(err, "Failed to delete the vendor"));
+    }
   };
 
   const handleDeleteBill = async (id: string) => {
@@ -204,15 +207,15 @@ export default function VendorsPage() {
 
   const handleFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file || !businessId) return;
     setExtracting(true);
     try {
-      const extracted = await extractBillFromFile(file);
+      const extracted = await extractBillFromFile(file, businessId);
       setPrefill(extracted);
       setBillModalOpen(true);
       success("Bill read — please review the details before saving");
-    } catch {
-      error("Couldn't read that bill. Try a clearer photo, or enter it manually.");
+    } catch (err) {
+      error(getApiErrorMessage(err, "Couldn't read that bill. Try a clearer photo, or enter it manually."));
     } finally {
       setExtracting(false);
       if (fileInputRef.current) fileInputRef.current.value = "";

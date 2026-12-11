@@ -6,6 +6,7 @@ import {
   BusinessSummary,
   User,
 } from "@/types/auth";
+import { authCookieFlags, clearAuthCookie, AUTH_COOKIE_MAX_AGE } from "./authCookie";
 
 export const registerUser = async (
   payload: RegisterPayload,
@@ -31,13 +32,7 @@ export const saveAuth = (data: AuthResponse): void => {
   localStorage.setItem("token", data.token);
   localStorage.setItem("user", JSON.stringify(data.user));
 
-  const isProd = process.env.NODE_ENV === "production";
-  const cookieFlags = isProd
-    ? "path=/; max-age=604800; SameSite=None; Secure" // cross-domain prod
-    : "path=/; max-age=604800; SameSite=Strict"; // local dev
-
-  document.cookie = `auth-token=${data.token}; ${cookieFlags}`;
-  // document.cookie = `auth-token=${data.token}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Strict`;
+  document.cookie = `auth-token=${data.token}; max-age=${AUTH_COOKIE_MAX_AGE}; ${authCookieFlags()}`;
 };
 
 export const getUser = (): User | null => {
@@ -89,8 +84,6 @@ export const changePassword = async (payload: {
 export const logout = (): void => {
   localStorage.removeItem("token");
   localStorage.removeItem("user");
-  const isProd = process.env.NODE_ENV === "production";
-  const flags = isProd ? "SameSite=None; Secure" : "SameSite=Strict";
-  document.cookie = `auth-token=; path=/; max-age=0; ${flags}`;
+  clearAuthCookie();
   window.location.href = "/login";
 };

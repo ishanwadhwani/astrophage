@@ -17,13 +17,19 @@ export interface ExtractedBill {
 
 export const extractBillFromFile = async (
   file: File,
+  businessId: string,
 ): Promise<ExtractedBill> => {
   const formData = new FormData();
   formData.append("file", file);
   const res = await axiosInstance.post<{ extracted: ExtractedBill }>(
     "/api/extract/bill",
     formData,
-    { headers: { "Content-Type": "multipart/form-data" } },
+    {
+      headers: { "Content-Type": "multipart/form-data" },
+      // In the query string, not the form: the server checks access to the
+      // business before it reads the uploaded file.
+      params: { businessId },
+    },
   );
   return res.data.extracted;
 };

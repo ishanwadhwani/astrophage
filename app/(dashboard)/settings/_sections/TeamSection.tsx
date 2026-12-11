@@ -14,6 +14,7 @@ import {
   Lock, Loader2, Check, Mail, Clock,
 } from "lucide-react";
 import { emailRules } from "@/lib/validators";
+import { getApiErrorMessage } from "@/lib/apiError";
 
 type InviteForm = { email: string; role: MemberRole };
 
@@ -90,8 +91,8 @@ export default function TeamSection() {
       reset();
       const res = await axiosInstance.get(`/api/team/${businessId}`);
       setTeam(res.data);
-    } catch {
-      error("Failed to send the invite", "error");
+    } catch (err) {
+      error(getApiErrorMessage(err, "Failed to send the invite"), "error");
     }
   };
 

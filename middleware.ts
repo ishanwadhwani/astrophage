@@ -13,6 +13,8 @@ const AUTH_PATHS = [
   "/reports",
   "/select-business",
   "/no-business",
+  "/expenses",
+  "/help",
 ];
 
 export function middleware(request: NextRequest) {

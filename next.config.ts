@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Docker builds only: emit a minimal self-contained server (.next/standalone).
+  // Vercel builds leave this unset and behave exactly as before.
+  output: process.env.DOCKER_BUILD ? "standalone" : undefined,
+
   experimental: {
     // Turbopack filesystem cache can get corrupted when many new files are added.
     // Use in-memory cache until the project stabilises.
